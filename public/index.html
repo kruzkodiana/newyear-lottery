@@ -27,7 +27,7 @@
     backdrop-filter: blur(10px);
     border-radius: 20px;
     padding: 30px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
     border: 1px solid rgba(255,255,255,0.2);
   }
   .inputs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -101,6 +101,13 @@
   }
   .success { background: rgba(46,139,87,0.3); border: 1px solid #2e8b57; }
   .error { background: rgba(196,30,58,0.3); border: 1px solid #c41e3a; }
+  .credit {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.55;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
   .snow {
     position: fixed;
     top: -10px;
@@ -130,6 +137,8 @@
     <button id="bookBtn" disabled>🎁 Забронировать</button>
     <div id="message"></div>
   </div>
+
+  <p class="credit">Программист - Диана😊</p>
 </div>
 
 <script>
@@ -185,7 +194,7 @@ document.getElementById('bookBtn').onclick = async () => {
   });
   const data = await res.json();
   if (data.ok) {
-    showMessage(`🎉 Готово! Твои номера: ${[...selected].join(', ')}. Удачи!`, 'success');
+    showMessage(`😊 Готово! Твои номера: ${[...selected].join(', ')}. Удачи!`, 'success');
     document.getElementById('firstName').value = '';
     document.getElementById('lastName').value = '';
     selected.clear();
